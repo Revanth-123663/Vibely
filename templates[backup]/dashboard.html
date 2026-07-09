@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Vibely Connect</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-effect { backdrop-filter: blur(16px) saturate(180%); background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.18); }
+        .dark-glass { backdrop-filter: blur(16px) saturate(180%); background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.18); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-indigo-900 min-h-screen transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="glass-effect dark:dark-glass fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i data-feather="globe" class="text-indigo-600 dark:text-indigo-400 mr-2"></i>
+                    <span class="text-xl font-bold text-gray-800 dark:text-white">Vibely</span>
+                </div>
+                
+                <div class="flex-1 max-w-2xl mx-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search posts, people, topics..." 
+                               class="w-full px-4 py-2 pl-10 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-full focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-colors">
+                        <i data-feather="search" class="absolute left-3 top-2.5 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                        <i data-feather="bell"></i>
+                    </button>
+                    <button class="p-2 text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                        <i data-feather="message-circle"></i>
+                    </button>
+                    <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
+                        <i data-feather="moon" class="hidden dark:block"></i>
+                        <i data-feather="sun" class="block dark:hidden"></i>
+                    </button>
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <img src="http://static.photos/people/40x40/1" alt="Profile" class="w-8 h-8 rounded-full">
+                            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">John Doe</span>
+                            <i data-feather="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- Sidebar -->
+                <div class="lg:col-span-1 space-y-6">
+                    <!-- User Profile Card -->
+                    <div class="glass-effect dark:dark-glass rounded-2xl p-6">
+                        <div class="text-center">
+                            <img src="http://static.photos/people/80x80/1" alt="Profile" class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-white dark:border-gray-800">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">John Doe</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">@johndoe</p>
+                            <div class="flex justify-center space-x-4 mt-4 text-sm">
+                                <div class="text-center">
+                                    <div class="font-semibold text-gray-900 dark:text-white">245</div>
+                                    <div class="text-gray-600 dark:text-gray-300">Posts</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-semibold text-gray-900 dark:text-white">1.2K</div>
+                                    <div class="text-gray-600 dark:text-gray-300">Followers</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-semibold text-gray-900 dark:text-white">456</div>
+                                    <div class="text-gray-600 dark:text-gray-300">Following</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Menu -->
+                    <div class="glass-effect dark:dark-glass rounded-2xl p-6">
+                        <nav class="space-y-2">
+                            <a href="#" class="flex items-center space-x-3 p-3 rounded-lg bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-400">
+                                <i data-feather="home"></i>
+                                <span>Feed</span>
+                            </a>
+                            <a href="profile.html" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i data-feather="user"></i>
+                                <span>Profile</span>
+                            </a>
+                            <a href="connections.html" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i data-feather="users"></i>
+                                <span>Connections</span>
+                            </a>
+                            <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i data-feather="message-circle"></i>
+                                <span>Messages</span>
+                            </a>
+                            <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i data-feather="bell"></i>
+                                <span>Notifications</span>
+                            </a>
+                            <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i data-feather="settings"></i>
+                                <span>Settings</span>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Main Feed -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Create Post -->
+                    <div class="glass-effect dark:dark-glass rounded-2xl p-6">
+                        <div class="flex space-x-4">
+                            <img src="http://static.photos/people/40x40/1" alt="Profile" class="w-10 h-10 rounded-full">
+                            <div class="flex-1">
+                                <textarea placeholder="What's on your mind?" 
+                                          class="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 resize-none transition-colors"
+                                          rows="3"></textarea>
+                                <div class="flex justify-between items-center mt-4">
+                                    <div class="flex space-x-4">
+                                        <button class="p-2 text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                            <i data-feather="image"></i>
+                                        </button>
+                                        <button class="p-2 text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                            <i data-feather="film"></i>
+                                        </button>
+                                        <button class="p-2 text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                            <i data-feather="map-pin"></i>
+                                        </button>
+                                    </div>
+                                    <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+                                        Post
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sample Posts -->
+                    <div class="space-y-6">
+                        <!-- Post 1 -->
+                        <div class="glass-effect dark:dark-glass rounded-2xl p-6">
+                            <div class="flex items-start space-x-4">
+                                <img src="http://static.photos/people/40x40/2" alt="Profile" class="w-10 h-10 rounded-full">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2">
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Sarah Johnson</h4>
+                                        <span class="text-gray-500 text-sm">@sarahj</span>
+                                        <span class="text-gray-500 text-sm">• 2h ago</span>
+                                    </div>
+                                    <p class="text-gray-700 dark:text-gray-300 mt-2">Just launched my new project! 🚀 So excited to share this with everyone. Built with React and Node.js, featuring real-time collaboration and AI-powered suggestions.</p>
+                                    <img src="http://static.photos/technology/640x360/1" alt="Project" class="mt-4 rounded-lg w-full">
+                                    <div class="flex justify-between items-center mt-4 pt-4 border-t border-gray-200 dark:border-gray-600">
+                                        <button class="flex items-center space-x-1 text-gray-600 dark:text-gray-300 hover:text-red-500 transition-colors">
+                                            <i data-feather="heart"></i>
+                                            <span>124</span>
+                                        </button>
+                                        <button class="flex items-center space-x-1 text-gray-600 dark:text-gray-300 hover:text-indigo-500 transition-colors">
+                                            <i data-feather="message-circle"></i>
+                                            <span>23</span>
+                                        </button>
+                                        <button class="flex items-center space-x-1 text-gray-600 dark:text-gray-300 hover:text-green-500 transition-colors">
+                                            <i data-feather="share-2"></i>
+                                            <span>Share</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Post 2 -->
+                        <div class="glass-effect dark:dark-glass rounded-2xl p-6">
+                            <div class="flex items-start space-x-4">
+                                <img src="http://static.photos/people/40x40/3" alt="Profile" class="w-10 h-10 rounded-full">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2">
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Mike Chen</h4>
+                                        <span class="text-gray-500 text-sm">@mikechen</span>
+                                        <span class="text-gray-500 text-sm">• 4h ago</span>
+                                    </div>
+                                    <p class="text-gray-700 dark:text-gray-300 mt-2">The future of web development is here! Just attended an amazing conference about Web3 and decentralized applications. So many exciting possibilities ahead! 🤯</p>
+                                    <div class="flex justify-between items-center mt-4 pt-4 border-t border-gray-200 dark:border-gray-600">
+                                        <button class="flex items-center space-x-1 text-gray-600 dark:text-gray-300 hover:text-red-500 transition-colors">
+                                            <i data-feather="heart"></i>
+                                            <span>89</span>
+                                        </button>
+                                        <button class="flex items-center space-x-1 text-gray-600 dark:text-gray-300 hover:text-indigo-500 transition-colors">
+                                            <i data-feather="message-circle"></i>
+                                            <span>15</span>
+                                        </button>
+                                        <button class="flex items-center space-x-1 text-gray-600 dark:text-gray-300 hover:text-green-500 transition-colors">
+                                            <i data-feather="share-2"></i>
+                                            <span>Share</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="lg:col-span-1 space-y-6">
+                    <!-- Trending Topics -->
+                    <div class="glass-effect dark:dark-glass rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Trending Topics</h3>
+                        <div class="space-y-3">
+                            <a href="#" class="block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <div class="font-medium text-gray-900 dark:text-white">#WebDevelopment</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-300">1.2K posts</div>
+                            </a>
+                            <a href="#" class="block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <div class="font-medium text-gray-900 dark:text-white">#AIRevolution</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-300">856 posts</div>
+                            </a>
+                            <a href="#" class="block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <div class="font-medium text-gray-900 dark:text-white">#RemoteWork</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-300">723 posts</div>
+                            </a>
+                            <a href="#" class="block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <div class="font-medium text-gray-900 dark:text-white">#UXDesign</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-300">612 posts</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Suggested Connections -->
+                    <div class="glass-effect dark:dark-glass rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Suggested Connections</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <img src="http://static.photos/people/40x40/4" alt="Profile" class="w-10 h-10 rounded-full">
+                                    <div>
+                                        <div class="font-medium text-gray-900 dark:text-white">Alex Turner</div>
+                                        <div class="text-sm text-gray-600 dark:text-gray-300">@alext</div>
+                                    </div>
+                                </div>
+                                <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-lg text-sm transition-colors">
+                                    Follow
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <img src="http://static.photos/people/40x40/5" alt="Profile" class="w-10 h-10 rounded-full">
+                                    <div>
+                                        <div class="font-medium text-gray-900 dark:text-white">Emma Wilson</div>
+                                        <div class="text-sm text-gray-600 dark:text-gray-300">@emmaw</div>
+                                    </div>
+                                </div>
+                                <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-lg text-sm transition-colors">
+                                    Follow
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        feather.replace();
+    </script>
+</body>
+</html>

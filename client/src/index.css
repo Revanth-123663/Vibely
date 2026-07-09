@@ -1,0 +1,732 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Design Tokens */
+@import './styles/design-tokens.css';
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+html, body, #root {
+  height: 100%;
+  min-height: 100%;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+.dark body,
+body.dark {
+  @apply bg-gray-950 text-gray-50;
+}
+
+/* ========================================
+   TYPOGRAPHY CLASSES
+   ======================================== */
+
+.heading-display {
+  @apply font-display font-bold tracking-tight;
+}
+
+.heading-1 {
+  @apply text-4xl md:text-5xl font-bold tracking-tight leading-tight;
+}
+
+.heading-2 {
+  @apply text-3xl md:text-4xl font-bold tracking-tight;
+}
+
+.heading-3 {
+  @apply text-2xl md:text-3xl font-semibold;
+}
+
+.heading-4 {
+  @apply text-xl md:text-2xl font-semibold;
+}
+
+.heading-5 {
+  @apply text-lg font-semibold;
+}
+
+.text-body {
+  @apply text-base text-gray-700 dark:text-gray-300;
+}
+
+.text-body-sm {
+  @apply text-sm text-gray-600 dark:text-gray-400;
+}
+
+.text-caption {
+  @apply text-xs text-gray-500 dark:text-gray-500;
+}
+
+.text-muted {
+  @apply text-gray-500 dark:text-gray-400;
+}
+
+/* ========================================
+   BUTTON COMPONENT CLASSES
+   ======================================== */
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 
+         font-medium text-sm
+         rounded-xl transition-all duration-200
+         focus:outline-none focus:ring-2 focus:ring-offset-2
+         disabled:opacity-50 disabled:cursor-not-allowed
+         touch-manipulation;
+}
+
+.btn-sm {
+  @apply h-8 px-3 text-sm rounded-lg;
+}
+
+.btn-md {
+  @apply h-10 px-4;
+}
+
+.btn-lg {
+  @apply h-12 px-6 text-base;
+}
+
+.btn-xl {
+  @apply h-13 px-8 text-base;
+}
+
+.btn-primary {
+  @apply bg-primary-600 text-white 
+         hover:bg-primary-700 
+         focus:ring-primary-500
+         active:scale-[0.98]
+         shadow-soft hover:shadow-soft-md;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 text-gray-900 
+         hover:bg-gray-200 
+         dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700
+         focus:ring-gray-500;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-gray-700 
+         hover:bg-gray-100 
+         dark:text-gray-300 dark:hover:bg-gray-800
+         focus:ring-gray-500;
+}
+
+.btn-danger {
+  @apply bg-red-600 text-white 
+         hover:bg-red-700 
+         focus:ring-red-500;
+}
+
+.btn-gradient {
+  @apply bg-gradient-to-r from-primary-600 to-secondary-500 
+         text-white 
+         hover:from-primary-700 hover:to-secondary-600
+         shadow-glow-primary hover:shadow-glow-secondary;
+}
+
+.btn-icon {
+  @apply p-2 rounded-full;
+}
+
+.btn-icon-sm {
+  @apply p-1.5 rounded-full;
+}
+
+.btn-icon-lg {
+  @apply p-3 rounded-full;
+}
+
+/* ========================================
+   INPUT COMPONENT CLASSES
+   ======================================== */
+
+.input {
+  @apply w-full h-10 px-4 
+         bg-gray-100 dark:bg-gray-800 
+         border border-transparent
+         rounded-xl
+         text-gray-900 dark:text-white 
+         placeholder:text-gray-400 dark:placeholder:text-gray-500
+         focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500
+         transition-all duration-200;
+}
+
+.input-lg {
+  @apply h-12 px-5 text-base;
+}
+
+.input-sm {
+  @apply h-8 px-3 text-sm rounded-lg;
+}
+
+.input-error {
+  @apply border-red-500 focus:ring-red-500;
+}
+
+.input-group {
+  @apply relative flex items-center;
+}
+
+.input-icon-left {
+  @apply absolute left-3 text-gray-400;
+}
+
+.input-icon-right {
+  @apply absolute right-3 text-gray-400;
+}
+
+.input-with-icon-left {
+  @apply pl-10;
+}
+
+.input-with-icon-right {
+  @apply pr-10;
+}
+
+/* Textarea */
+.textarea {
+  @apply w-full px-4 py-3 
+         bg-gray-100 dark:bg-gray-800 
+         border border-transparent
+         rounded-xl
+         text-gray-900 dark:text-white 
+         placeholder:text-gray-400 dark:placeholder:text-gray-500
+         focus:outline-none focus:ring-2 focus:ring-primary-500
+         resize-none transition-all duration-200;
+}
+
+/* ========================================
+   CARD COMPONENT CLASSES
+   ======================================== */
+
+.card {
+  @apply bg-white dark:bg-gray-900 
+         rounded-2xl 
+         border border-gray-100 dark:border-gray-800
+         overflow-hidden;
+}
+
+.card-elevated {
+  @apply shadow-soft-md hover:shadow-soft-lg 
+         transition-shadow duration-300;
+}
+
+.card-interactive {
+  @apply cursor-pointer 
+         hover:border-gray-200 dark:hover:border-gray-700
+         active:scale-[0.99] 
+         transition-all duration-200;
+}
+
+.card-glass {
+  @apply bg-white/80 dark:bg-gray-900/80 
+         backdrop-blur-xl
+         border border-white/20 dark:border-gray-700/50;
+}
+
+/* ========================================
+   AVATAR COMPONENT CLASSES
+   ======================================== */
+
+.avatar {
+  @apply relative inline-flex items-center justify-center 
+         rounded-full overflow-hidden 
+         bg-gray-200 dark:bg-gray-700
+         flex-shrink-0;
+}
+
+.avatar-xs { @apply w-6 h-6; }
+.avatar-sm { @apply w-8 h-8; }
+.avatar-md { @apply w-10 h-10; }
+.avatar-lg { @apply w-12 h-12; }
+.avatar-xl { @apply w-16 h-16; }
+.avatar-2xl { @apply w-20 h-20; }
+.avatar-3xl { @apply w-24 h-24; }
+
+.avatar img {
+  @apply w-full h-full object-cover;
+}
+
+.avatar-status {
+  @apply absolute bottom-0 right-0 
+         w-3 h-3 rounded-full 
+         border-2 border-white dark:border-gray-900;
+}
+
+.avatar-status-online {
+  @apply bg-green-500;
+}
+
+.avatar-status-offline {
+  @apply bg-gray-400;
+}
+
+/* Story ring - gradient border */
+.avatar-story {
+  @apply p-[2px] rounded-full bg-gradient-story;
+}
+
+.avatar-story-inner {
+  @apply p-[2px] rounded-full bg-white dark:bg-gray-900;
+}
+
+.avatar-story-viewed {
+  @apply bg-gray-300 dark:bg-gray-600;
+}
+
+/* ========================================
+   BADGE COMPONENT CLASSES
+   ======================================== */
+
+.badge {
+  @apply inline-flex items-center justify-center 
+         px-2 py-0.5 
+         text-xs font-medium 
+         rounded-full;
+}
+
+.badge-primary {
+  @apply bg-primary-100 text-primary-700 
+         dark:bg-primary-900/30 dark:text-primary-400;
+}
+
+.badge-secondary {
+  @apply bg-secondary-100 text-secondary-700 
+         dark:bg-secondary-900/30 dark:text-secondary-400;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-700 
+         dark:bg-green-900/30 dark:text-green-400;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-700 
+         dark:bg-yellow-900/30 dark:text-yellow-400;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-700 
+         dark:bg-red-900/30 dark:text-red-400;
+}
+
+/* Notification dot */
+.badge-dot {
+  @apply w-2 h-2 rounded-full bg-red-500;
+}
+
+.badge-count {
+  @apply min-w-[1.25rem] h-5 
+         flex items-center justify-center 
+         text-xs font-bold text-white 
+         bg-red-500 rounded-full px-1;
+}
+
+/* ========================================
+   NAVIGATION CLASSES
+   ======================================== */
+
+.nav-item {
+  @apply flex items-center gap-3 
+         px-4 py-3 
+         rounded-xl 
+         text-gray-600 dark:text-gray-400
+         hover:bg-gray-100 dark:hover:bg-gray-800
+         transition-colors duration-200;
+}
+
+.nav-item-active {
+  @apply bg-primary-50 dark:bg-primary-900/20 
+         text-primary-600 dark:text-primary-400
+         font-medium;
+}
+
+/* Bottom navigation for mobile */
+.bottom-nav {
+  @apply fixed bottom-0 left-0 right-0 
+         h-16 
+         bg-white/90 dark:bg-gray-900/90 
+         backdrop-blur-xl 
+         border-t border-gray-200 dark:border-gray-800
+         flex items-center justify-around
+         px-4
+         pb-safe-bottom
+         z-50;
+}
+
+.bottom-nav-item {
+  @apply flex flex-col items-center justify-center 
+         gap-1 
+         py-2 px-4 
+         text-gray-500 dark:text-gray-400
+         transition-colors duration-200
+         touch-manipulation;
+}
+
+.bottom-nav-item-active {
+  @apply text-primary-600 dark:text-primary-400;
+}
+
+.bottom-nav-item svg,
+.bottom-nav-item .icon {
+  @apply w-6 h-6;
+}
+
+.bottom-nav-item span {
+  @apply text-[10px] font-medium;
+}
+
+/* ========================================
+   FLOATING ACTION BUTTON
+   ======================================== */
+
+.fab {
+  @apply fixed bottom-20 right-4 
+         w-14 h-14 
+         flex items-center justify-center 
+         bg-primary-600 hover:bg-primary-700 
+         text-white 
+         rounded-full 
+         shadow-lg shadow-primary-500/30
+         transition-all duration-300
+         z-40
+         active:scale-95;
+}
+
+.fab-extended {
+  @apply px-6 gap-2 rounded-full;
+  width: auto;
+}
+
+/* ========================================
+   SKELETON LOADING
+   ======================================== */
+
+.skeleton {
+  @apply bg-gray-200 dark:bg-gray-800 
+         rounded-lg 
+         animate-pulse;
+}
+
+.skeleton-shimmer {
+  @apply relative overflow-hidden;
+  background: linear-gradient(
+    90deg, 
+    theme('colors.gray.200') 0%, 
+    theme('colors.gray.100') 50%, 
+    theme('colors.gray.200') 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .skeleton-shimmer {
+  background: linear-gradient(
+    90deg, 
+    theme('colors.gray.800') 0%, 
+    theme('colors.gray.700') 50%, 
+    theme('colors.gray.800') 100%
+  );
+}
+
+/* ========================================
+   TOAST / SNACKBAR
+   ======================================== */
+
+.toast {
+  @apply fixed bottom-24 left-4 right-4 
+         md:left-auto md:right-6 md:max-w-sm
+         bg-gray-900 dark:bg-white 
+         text-white dark:text-gray-900
+         px-4 py-3 
+         rounded-xl 
+         shadow-xl
+         flex items-center gap-3
+         z-100
+         animate-slide-up;
+}
+
+.toast-success {
+  @apply bg-green-600 text-white;
+}
+
+.toast-error {
+  @apply bg-red-600 text-white;
+}
+
+.toast-warning {
+  @apply bg-yellow-500 text-gray-900;
+}
+
+/* ========================================
+   MODAL / SHEET
+   ======================================== */
+
+.modal-backdrop {
+  @apply fixed inset-0 
+         bg-black/50 
+         backdrop-blur-sm
+         z-60
+         animate-fade-in;
+}
+
+.modal {
+  @apply fixed inset-x-4 top-1/2 -translate-y-1/2
+         md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:max-w-md md:w-full
+         bg-white dark:bg-gray-900 
+         rounded-3xl 
+         shadow-2xl
+         z-70
+         animate-scale-in
+         max-h-[85vh] overflow-hidden;
+}
+
+.bottom-sheet {
+  @apply fixed inset-x-0 bottom-0 
+         bg-white dark:bg-gray-900 
+         rounded-t-3xl 
+         shadow-2xl
+         z-70
+         animate-slide-up
+         max-h-[90vh] overflow-hidden
+         pb-safe-bottom;
+}
+
+.bottom-sheet-handle {
+  @apply w-12 h-1.5 
+         bg-gray-300 dark:bg-gray-600 
+         rounded-full 
+         mx-auto mt-3 mb-2;
+}
+
+/* ========================================
+   FEED / POST SPECIFIC
+   ======================================== */
+
+.post-card {
+  @apply bg-white dark:bg-gray-900 
+         border-b border-gray-100 dark:border-gray-800
+         py-4;
+}
+
+.post-card:first-child {
+  @apply pt-0;
+}
+
+.post-media {
+  @apply rounded-2xl overflow-hidden 
+         bg-gray-100 dark:bg-gray-800;
+}
+
+.post-media img,
+.post-media video {
+  @apply w-full object-cover;
+}
+
+.post-actions {
+  @apply flex items-center gap-6 
+         py-3;
+}
+
+.post-action-btn {
+  @apply flex items-center gap-2 
+         text-gray-500 dark:text-gray-400
+         hover:text-gray-700 dark:hover:text-gray-200
+         transition-colors duration-200
+         touch-manipulation;
+}
+
+.post-action-btn.liked {
+  @apply text-red-500;
+}
+
+.post-action-btn.saved {
+  @apply text-primary-500;
+}
+
+/* Like animation */
+.like-animation {
+  animation: heartBeat 0.3s ease-out;
+}
+
+/* ========================================
+   STORY COMPONENTS
+   ======================================== */
+
+.story-item {
+  @apply flex flex-col items-center gap-1 
+         w-16 flex-shrink-0
+         touch-manipulation;
+}
+
+.story-avatar {
+  @apply w-14 h-14;
+}
+
+.story-name {
+  @apply text-[11px] text-gray-700 dark:text-gray-300 
+         truncate w-full text-center;
+}
+
+.story-add-btn {
+  @apply absolute bottom-0 right-0 
+         w-5 h-5 
+         bg-primary-500 
+         rounded-full 
+         border-2 border-white dark:border-gray-900
+         flex items-center justify-center
+         text-white text-xs;
+}
+
+/* Story viewer */
+.story-viewer {
+  @apply fixed inset-0 bg-black z-100;
+}
+
+.story-progress {
+  @apply h-0.5 bg-white/30 rounded-full overflow-hidden;
+}
+
+.story-progress-fill {
+  @apply h-full bg-white rounded-full;
+  animation: storyProgress 5s linear;
+}
+
+/* ========================================
+   SAFE AREAS FOR MOBILE
+   ======================================== */
+
+.pb-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.pt-safe-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.mb-safe-bottom {
+  margin-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.glass {
+  @apply bg-white/80 dark:bg-gray-900/80 
+         backdrop-blur-xl 
+         border border-white/20 dark:border-gray-700/50;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-primary-600 to-secondary-500 
+         bg-clip-text text-transparent;
+}
+
+.divider {
+  @apply h-px bg-gray-200 dark:bg-gray-800;
+}
+
+.divider-vertical {
+  @apply w-px h-full bg-gray-200 dark:bg-gray-800;
+}
+
+/* Hide scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Overscroll behavior */
+.overscroll-contain {
+  overscroll-behavior: contain;
+}
+
+/* Text selection */
+.select-none {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Image handling */
+.img-cover {
+  @apply w-full h-full object-cover;
+}
+
+.aspect-square {
+  aspect-ratio: 1/1;
+}
+
+.aspect-portrait {
+  aspect-ratio: 4/5;
+}
+
+.aspect-story {
+  aspect-ratio: 9/16;
+}
+
+/* Focus visible only for keyboard */
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
+}
+
+/* ========================================
+   DARK MODE SPECIFIC ADJUSTMENTS
+   ======================================== */
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark .shadow-soft,
+.dark .shadow-soft-md,
+.dark .shadow-soft-lg {
+  box-shadow: none;
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

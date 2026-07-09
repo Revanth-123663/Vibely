@@ -1,0 +1,23 @@
+# Dependencies (huge — reinstalled with npm install)
+node_modules/
+
+# Secrets — NEVER push this
+.env
+server/.env
+
+# Local database & uploaded files (private user data)
+server/data/localdb.json
+server/data/users.json
+server/data/posts.json
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Build output
+dist/
+build/
+
+# Editor & OS junk
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
